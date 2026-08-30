@@ -1,0 +1,57 @@
+.shell {
+  min-block-size: 100dvh;
+  background: var(--c-canvas);
+}
+
+.header {
+  position: sticky;
+  inset-block-start: 0;
+  z-index: 20;
+}
+
+/*
+ * SC 2.4.11 Focus Not Obscured. The header is sticky, so anything scrolled to
+ * the very top of the viewport would sit behind it. Reserving the header's
+ * height as scroll padding on the scroll container means the browser stops
+ * short of that band whenever it brings a focused element into view, whether
+ * that is Tab, the skip link, or an in-page anchor.
+ */
+.shell,
+:global(html) {
+  scroll-padding-block-start: var(--s-8);
+}
+
+.body {
+  display: grid;
+  grid-template-columns: minmax(14rem, 17rem) minmax(0, 1fr);
+  gap: var(--s-5);
+  align-items: start;
+  padding: var(--s-5) var(--s-5) var(--s-8);
+  max-inline-size: 92rem;
+  margin-inline: auto;
+}
+
+.nav {
+  position: sticky;
+  inset-block-start: var(--s-8);
+}
+
+.main {
+  min-inline-size: 0;
+}
+
+/* Reached programmatically by the skip link, so it must not draw an outline. */
+.main:focus {
+  outline: none;
+}
+
+@media (max-width: 60rem) {
+  .body {
+    grid-template-columns: minmax(0, 1fr);
+    padding-inline: var(--s-4);
+  }
+
+  .nav {
+    position: static;
+  }
+}

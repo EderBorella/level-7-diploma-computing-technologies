@@ -1,0 +1,21 @@
+.divider {
+  border: var(--box-border);
+  border-block-start: var(--bw-hairline) solid var(--c-border-subtle);
+  margin: 0;
+}
+
+.horizontal {
+  inline-size: 100%;
+  block-size: 0;
+}
+
+.vertical {
+  inline-size: 0;
+  align-self: stretch;
+  border: var(--box-border);
+  border-inline-start: var(--bw-hairline) solid var(--c-border-subtle);
+}
+
+.spacedSm { margin-block: var(--s-2); }
+.spacedMd { margin-block: var(--s-4); }
+.spacedLg { margin-block: var(--s-6); }

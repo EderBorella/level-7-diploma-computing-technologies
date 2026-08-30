@@ -1,0 +1,21 @@
+/*
+ * Only shown in wireframe mode. The token flips `--annotation-display` from
+ * `none` to `inline-block`, so no JavaScript is involved.
+ */
+.annotation {
+  display: var(--annotation-display);
+  padding: var(--s-1) var(--s-2);
+  font-family: var(--ff-base);
+  font-size: var(--fs-xs);
+  line-height: var(--lh-tight);
+  font-weight: var(--fw-medium);
+  color: var(--c-annotation-text);
+  background: var(--c-annotation);
+  border: var(--box-border);
+  border-radius: var(--r-sm);
+}
+
+.block {
+  display: var(--annotation-display);
+  inline-size: 100%;
+}

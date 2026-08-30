@@ -1,0 +1,32 @@
+.nav {
+  padding: var(--s-3);
+  background: var(--c-surface);
+  border: var(--box-border);
+  border: var(--bw-hairline) solid var(--c-border-subtle);
+  border-radius: var(--r-lg);
+}
+
+.list {
+  display: flex;
+  gap: var(--s-1);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.vertical .list {
+  flex-direction: column;
+}
+
+.horizontal .list {
+  flex-direction: row;
+  flex-wrap: wrap;
+}
+
+.item {
+  display: flex;
+}
+
+.item > * {
+  inline-size: 100%;
+}

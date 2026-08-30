@@ -1,0 +1,97 @@
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-1);
+  border: var(--box-border);
+}
+
+.label {
+  font-family: var(--ff-base);
+  font-size: var(--fs-sm);
+  line-height: var(--lh-normal);
+  font-weight: var(--fw-medium);
+  color: var(--c-text);
+}
+
+.required {
+  color: var(--c-fail-fg);
+}
+
+/*
+ * The chevron lives here rather than on the control.
+ *
+ * Chrome paints a native select's arrow against the border box and ignores
+ * padding-inline-end, so the arrow sat almost on the border and no amount of
+ * padding moved it. Replacing it with one of our own is the only way to give
+ * it room. Drawn in `currentColor`, so it follows the token set into wireframe
+ * mode and survives forced-colours without a second definition.
+ */
+.control {
+  position: relative;
+  display: block;
+  color: var(--c-text);
+}
+
+.control::after {
+  content: '';
+  position: absolute;
+  inset-inline-end: var(--s-4);
+  inset-block-start: 50%;
+  inline-size: 0.5rem;
+  block-size: 0.5rem;
+  border-inline-end: var(--bw-thick) solid currentColor;
+  border-block-end: var(--bw-thick) solid currentColor;
+  transform: translateY(-70%) rotate(45deg);
+  /* The chevron is decoration over a real control; clicks belong to the select. */
+  pointer-events: none;
+}
+
+/* A disabled control's chevron dims with it. */
+.control:has(.select:disabled) {
+  color: var(--c-text-muted);
+}
+
+.select {
+  /* Ours replaces the browser's, so the browser's has to go. */
+  appearance: none;
+  -webkit-appearance: none;
+  inline-size: 100%;
+  min-block-size: var(--touch-min);
+  /* Room at the end for the chevron the wrapper draws. */
+  padding: var(--s-2) var(--s-6) var(--s-2) var(--s-3);
+  font-family: var(--ff-base);
+  font-size: var(--fs-base);
+  line-height: var(--lh-normal);
+  color: var(--c-text);
+  background: var(--c-surface);
+  border: var(--bw-hairline) solid var(--c-border-strong);
+  border-radius: var(--r-md);
+}
+
+.select:disabled {
+  background: var(--c-surface-alt);
+  color: var(--c-text-muted);
+  cursor: not-allowed;
+}
+
+.invalid {
+  border: var(--bw-thick) solid var(--c-fail-fg);
+}
+
+.hint {
+  font-family: var(--ff-base);
+  font-size: var(--fs-sm);
+  line-height: var(--lh-normal);
+  color: var(--c-text-muted);
+}
+
+.error {
+  display: flex;
+  align-items: center;
+  gap: var(--s-1);
+  font-family: var(--ff-base);
+  font-size: var(--fs-sm);
+  line-height: var(--lh-normal);
+  font-weight: var(--fw-medium);
+  color: var(--c-fail-fg);
+}

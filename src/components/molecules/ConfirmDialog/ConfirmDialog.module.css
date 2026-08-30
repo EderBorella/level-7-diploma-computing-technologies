@@ -1,0 +1,49 @@
+.backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--s-4);
+  border: var(--box-border);
+}
+
+.scrim {
+  position: absolute;
+  inset: 0;
+  background: var(--c-text);
+  opacity: 0.45;
+}
+
+.dialog {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-3);
+  inline-size: 100%;
+  max-inline-size: 30rem;
+  max-block-size: 90vh;
+  overflow-y: auto;
+  padding: var(--s-5);
+  background: var(--c-surface);
+  border: var(--bw-thick) solid var(--c-border-strong);
+  border-radius: var(--r-lg);
+}
+
+/* Anything that loses work is framed in the failure colour as well as worded. */
+.danger {
+  border-color: var(--c-fail-fg);
+}
+
+/* Doubled up so it wins over the Text atom's own colour. */
+.dialog .description {
+  color: var(--c-text-muted);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-2);
+  margin-block-start: var(--s-2);
+}

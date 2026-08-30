@@ -1,0 +1,155 @@
+/*
+ * Demonstration chrome, not product.
+ *
+ * Everything here is deliberately warm, against a product palette that is
+ * otherwise cool blues and greys, so that nobody watching a walkthrough
+ * mistakes the role switcher for a feature of the system being proposed.
+ */
+
+.launcher {
+  position: fixed;
+  inset-inline-end: 0;
+  inset-block-start: 50%;
+  transform: translateY(-50%);
+  z-index: 60;
+
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s-2);
+  /* The 48px minimum in both directions, the same rule every control here
+     holds to, including once the label is clipped on a handset. */
+  min-block-size: var(--touch-min);
+  min-inline-size: var(--touch-min);
+  padding: var(--s-2) var(--s-3);
+
+  font-family: var(--ff-base);
+  font-size: var(--fs-sm);
+  font-weight: var(--fw-medium);
+  color: var(--c-warn-fg);
+  background: var(--c-warn-bg);
+  border: var(--bw-hairline) solid var(--c-warn-fg);
+  border-inline-end: 0;
+  border-start-start-radius: var(--r-md);
+  border-end-start-radius: var(--r-md);
+  cursor: pointer;
+  max-inline-size: 100%;
+  overflow-wrap: break-word;
+}
+
+.launcher:hover {
+  background: var(--c-surface);
+}
+
+/*
+ * On a handset the tab sits over the content, because a fixed element and a
+ * full-width column have nowhere else to go. Below this width it keeps the
+ * icon and drops the word to an icon-sized square, which is small enough to
+ * read past. The label is clipped rather than removed, so the button is still
+ * announced as "Demo".
+ */
+@media (max-width: 30rem) {
+  .launcherLabel {
+    position: absolute;
+    inline-size: 1px;
+    block-size: 1px;
+    margin: -1px;
+    padding: 0;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  .launcher {
+    padding: var(--s-2);
+  }
+}
+
+.panel {
+  position: fixed;
+  inset-inline-end: 0;
+  inset-block-start: 50%;
+  transform: translateY(-50%);
+  z-index: 61;
+
+  inline-size: min(22rem, calc(100vw - var(--s-4)));
+  max-block-size: calc(100vh - var(--s-6));
+  overflow-y: auto;
+
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-3);
+  padding: var(--s-4);
+
+  background: var(--c-warn-bg);
+  border: var(--bw-thick) solid var(--c-warn-fg);
+  border-inline-end: 0;
+  border-start-start-radius: var(--r-lg);
+  border-end-start-radius: var(--r-lg);
+}
+
+.heading {
+  color: var(--c-warn-fg);
+}
+
+/* The one line that says this is scaffolding. */
+.disclaimer {
+  color: var(--c-warn-fg);
+}
+
+.group {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-2);
+}
+
+.legend {
+  padding: 0;
+  margin-block-end: var(--s-2);
+  font-family: var(--ff-base);
+  font-size: var(--fs-sm);
+  font-weight: var(--fw-medium);
+  color: var(--c-warn-fg);
+}
+
+/* Each identity is a real button, so switching is one tap, not a menu. */
+.identity {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s-2);
+  /* The 48px minimum in both directions, the same rule every control here
+     holds to, including once the label is clipped on a handset. */
+  min-block-size: var(--touch-min);
+  min-inline-size: var(--touch-min);
+  padding: var(--s-2) var(--s-3);
+  inline-size: 100%;
+
+  font-family: var(--ff-base);
+  font-size: var(--fs-base);
+  text-align: start;
+  color: var(--c-text);
+  background: var(--c-surface);
+  border: var(--bw-hairline) solid var(--c-border-strong);
+  border-radius: var(--r-md);
+  cursor: pointer;
+  overflow-wrap: break-word;
+}
+
+.identity[aria-current='true'] {
+  font-weight: var(--fw-bold);
+  border-width: var(--bw-thick);
+  border-color: var(--c-warn-fg);
+}
+
+.footer {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-2);
+}
+
+.footer > * {
+  flex: 1 1 min(100%, 8rem);
+}

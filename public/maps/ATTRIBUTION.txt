@@ -1,0 +1,13 @@
+Map imagery in this prototype is derived from OpenStreetMap standard tile
+rendering.
+
+Required attribution, displayed beneath every map in the interface:
+  Map data © OpenStreetMap contributors (ODbL). Tiles recoloured.
+
+Map data is available under the Open Database Licence (ODbL). The
+standard tile rendering was retrieved from tile.openstreetmap.org and has
+been recoloured (desaturated and lightened) for this prototype; it is
+therefore no longer the unmodified OpenStreetMap rendering, hence the
+"Tiles recoloured" note in the attribution above.
+
+Retrieved 29 August 2026 for academic prototype use.

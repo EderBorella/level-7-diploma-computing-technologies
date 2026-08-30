@@ -1,0 +1,16 @@
+.search {
+  display: flex;
+  align-items: flex-end;
+  gap: var(--s-2);
+  flex-wrap: wrap;
+  border: var(--box-border);
+}
+
+.field {
+  flex: 1 1 14rem;
+}
+
+/* Sits level with the field, whatever the label and hint above it come to. */
+.submit {
+  min-block-size: var(--touch-min);
+}

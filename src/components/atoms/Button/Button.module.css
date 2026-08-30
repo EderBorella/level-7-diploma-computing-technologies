@@ -1,0 +1,91 @@
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--s-2);
+  padding: var(--s-2) var(--s-4);
+  font-family: var(--ff-base);
+  font-size: var(--fs-base);
+  line-height: var(--lh-tight);
+  font-weight: var(--fw-medium);
+  border: var(--box-border);
+  border-radius: var(--r-md);
+  cursor: pointer;
+  text-align: center;
+  /*
+   * Never wider than whatever holds it. Padding is in rem, so at a 200%
+   * browser font size a comfortable 48px of side padding becomes 96px, and
+   * the driver's "Vehicle stopped" control grew past a 390px handset and
+   * dragged the page sideways with it. The label wraps instead.
+   */
+  max-inline-size: 100%;
+  /* A label longer than the box breaks rather than spilling out of it. */
+  overflow-wrap: break-word;
+}
+
+.button:disabled {
+  cursor: not-allowed;
+  opacity: 0.55;
+}
+
+/* Variants */
+.primary {
+  background: var(--c-brand);
+  color: var(--c-on-brand);
+  border: var(--bw-hairline) solid var(--c-brand);
+}
+
+.primary:hover:not(:disabled) {
+  background: var(--c-brand-hover);
+  border-color: var(--c-brand-hover);
+}
+
+.secondary {
+  background: var(--c-surface);
+  color: var(--c-brand);
+  border: var(--bw-hairline) solid var(--c-border-strong);
+}
+
+.secondary:hover:not(:disabled) {
+  background: var(--c-surface-alt);
+}
+
+.quiet {
+  background: transparent;
+  color: var(--c-brand);
+  border: var(--bw-hairline) solid transparent;
+}
+
+.quiet:hover:not(:disabled) {
+  background: var(--c-surface-alt);
+}
+
+.danger {
+  background: var(--c-fail-bg);
+  color: var(--c-fail-fg);
+  border: var(--bw-hairline) solid var(--c-fail-fg);
+}
+
+.danger:hover:not(:disabled) {
+  background: var(--c-surface);
+}
+
+/* Sizes */
+.md {
+  min-block-size: var(--s-6);
+}
+
+/*
+ * Driver-facing controls are used one-handed in a vehicle, so they meet the
+ * 48px minimum in both directions.
+ */
+.touch {
+  min-block-size: var(--touch-min);
+  min-inline-size: var(--touch-min);
+  padding: var(--s-3) var(--s-5);
+  font-size: var(--fs-lg);
+}
+
+.full {
+  inline-size: 100%;
+}

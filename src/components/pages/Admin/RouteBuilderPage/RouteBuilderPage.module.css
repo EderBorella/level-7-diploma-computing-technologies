@@ -1,0 +1,60 @@
+.page {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-4);
+}
+
+.heading {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-1);
+}
+
+.chooser {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: var(--s-4);
+  padding: var(--s-4);
+  background: var(--c-surface);
+  border: var(--box-border);
+  border: var(--bw-hairline) solid var(--c-border-subtle);
+  border-radius: var(--r-lg);
+}
+
+.chooserField {
+  flex: 1 1 22rem;
+  min-inline-size: 0;
+}
+
+.summary {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-4);
+  flex: 1 1 18rem;
+  margin: 0;
+}
+
+.columns {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+  align-items: start;
+  gap: var(--s-4);
+}
+
+@media (max-width: 68rem) {
+  .columns {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.aside {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-3);
+  padding: var(--s-4);
+  background: var(--c-surface);
+  border: var(--box-border);
+  border: var(--bw-hairline) solid var(--c-border-subtle);
+  border-radius: var(--r-lg);
+}

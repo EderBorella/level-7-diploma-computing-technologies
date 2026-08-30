@@ -1,0 +1,61 @@
+.header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--s-3) var(--s-5);
+  padding: var(--s-3) var(--s-4);
+  background: var(--c-surface);
+  border: var(--box-border);
+  border-block-end: var(--bw-thick) solid var(--c-border-strong);
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: var(--s-2);
+  color: var(--c-brand);
+  flex: 1 1 auto;
+  min-inline-size: 0;
+}
+
+.product {
+  margin: 0;
+  color: var(--c-brand);
+}
+
+.identity {
+  display: flex;
+  align-items: flex-end;
+  gap: var(--s-3);
+  flex: 0 1 auto;
+}
+
+.who {
+  padding-block-end: var(--s-2);
+  white-space: nowrap;
+}
+
+.actions {
+  display: flex;
+  align-items: center;
+  gap: var(--s-2);
+  flex: none;
+}
+
+/*
+ * Narrow viewports. With the role switcher gone the banner is only a name and
+ * a sign out, but the name must still be allowed to break rather than push the
+ * document sideways. Nothing above 40rem is affected.
+ */
+@media (max-width: 40rem) {
+  .identity {
+    flex-wrap: wrap;
+    align-items: flex-start;
+    inline-size: 100%;
+  }
+
+  .who {
+    white-space: normal;
+    padding-block-end: 0;
+  }
+}

@@ -1,0 +1,60 @@
+.overlay {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-4);
+  padding: var(--s-5) var(--s-4);
+  background: var(--c-surface);
+  border: var(--box-border);
+  border: var(--bw-thick) solid var(--c-border-strong);
+  border-radius: var(--r-lg);
+}
+
+.banner {
+  display: flex;
+  align-items: center;
+  gap: var(--s-3);
+  color: var(--c-text);
+}
+
+/*
+ * The restriction is the loudest thing on the screen, because the driver has
+ * to understand in one glance why the buttons have stopped working.
+ */
+.notice {
+  padding: var(--s-3) var(--s-4);
+  background: var(--c-warn-bg);
+  border: var(--box-border);
+  border: var(--bw-thick) solid var(--c-warn-fg);
+  border-radius: var(--r-md);
+}
+
+.reason {
+  margin: 0;
+}
+
+.facts {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-3);
+  margin: 0;
+  padding: var(--s-4);
+  background: var(--c-surface-alt);
+  border: var(--box-border);
+  border: var(--bw-hairline) solid var(--c-border-subtle);
+  border-radius: var(--r-md);
+}
+
+.call {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-2);
+}
+
+.suspended {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-3);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}

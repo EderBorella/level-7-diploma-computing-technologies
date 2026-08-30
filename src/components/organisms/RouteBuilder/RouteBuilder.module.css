@@ -1,0 +1,67 @@
+.builder {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-3);
+  padding: var(--s-4);
+  background: var(--c-surface);
+  border: var(--box-border);
+  border: var(--bw-hairline) solid var(--c-border-subtle);
+  border-radius: var(--r-lg);
+}
+
+.list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.stop {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--s-3);
+  padding: var(--s-3);
+  background: var(--c-surface-alt);
+  border: var(--box-border);
+  border: var(--bw-hairline) solid var(--c-border-subtle);
+  border-radius: var(--r-md);
+}
+
+.sequence {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  inline-size: var(--s-6);
+  block-size: var(--s-6);
+  flex: none;
+  background: var(--c-brand);
+  color: var(--c-on-brand);
+  border-radius: var(--r-pill);
+  font-weight: var(--fw-bold);
+}
+
+.detail {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-1);
+  flex: 1 1 14rem;
+  min-inline-size: 0;
+}
+
+.controls {
+  display: flex;
+  gap: var(--s-2);
+  flex: none;
+}
+
+/* The one shared arrow glyph, turned to point the way each button moves. */
+.up svg {
+  transform: rotate(90deg);
+}
+
+.down svg {
+  transform: rotate(-90deg);
+}

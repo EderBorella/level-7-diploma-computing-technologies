@@ -1,0 +1,120 @@
+.panel {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-2);
+  margin: 0;
+  padding: var(--s-3);
+  background: var(--c-surface);
+  border: var(--box-border);
+  border: var(--bw-hairline) solid var(--c-border-subtle);
+  border-radius: var(--r-lg);
+}
+
+.image {
+  display: var(--image-display);
+  inline-size: 100%;
+  block-size: auto;
+  border: var(--bw-hairline) solid var(--c-border-subtle);
+  border-radius: var(--r-md);
+}
+
+.placeholder {
+  inline-size: 100%;
+}
+
+/*
+ * The attribution sits with the map in both fidelities. It is a licence
+ * condition of the tiles, so it is never suppressed.
+ */
+.caption {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--s-1) var(--s-3);
+}
+
+.captionText {
+  font-weight: var(--fw-medium);
+}
+
+.attribution {
+  font-family: var(--ff-base);
+}
+
+/*
+ * The overlay the pins and the zone are drawn on.
+ *
+ * The maps are static pictures, so a marker cannot be placed from a real
+ * coordinate, positions are given as percentages of the image and are
+ * illustrative. That is stated on screen rather than implied, so nobody reads
+ * a pin as a surveyed location.
+ */
+.canvas {
+  position: relative;
+  display: var(--image-display);
+  line-height: 0;
+  /*
+   * Nothing drawn on the map may leave it. A zone is sized as a percentage of
+   * the image width, so on a wide letterbox a circle large enough to be worth
+   * drawing is taller than the frame; clipping is what keeps it a map rather
+   * than a shape floating over the page.
+   */
+  overflow: hidden;
+  border-radius: var(--r-md);
+}
+
+.marker {
+  position: absolute;
+  /* The percentage places the pin's point; the transform lifts the body of
+     the pin above it, so the tip sits on the spot rather than beside it. */
+  transform: translate(-50%, -100%);
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-inline-size: 1.75rem;
+  min-block-size: 1.75rem;
+  padding: 0 var(--s-1);
+
+  font-family: var(--ff-base);
+  font-size: var(--fs-sm);
+  font-weight: var(--fw-bold);
+  line-height: var(--lh-tight);
+  color: var(--c-on-brand);
+  background: var(--c-brand);
+  border: var(--bw-thick) solid var(--c-surface);
+  border-radius: var(--r-pill);
+}
+
+/* A finished stop is dimmed but never removed, as on the run sheet. */
+.markerDone {
+  color: var(--c-on-brand);
+  background: var(--c-ok-fg);
+}
+
+/* Where the van is going next. */
+.markerNext {
+  color: var(--c-on-brand);
+  background: var(--c-fail-fg);
+}
+
+/*
+ * The delivery zone: a filled circle rather than a pin, because the thing
+ * being shown is an area and a pin would claim a precision the data has not
+ * got.
+ */
+.zone {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--c-brand) 22%, transparent);
+  border: var(--bw-thick) solid var(--c-brand);
+}
+
+/* The same information as the pins, for anyone not looking at the picture. */
+.key {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}

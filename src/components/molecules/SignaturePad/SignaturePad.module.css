@@ -1,0 +1,37 @@
+.pad {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-2);
+  padding: var(--s-4);
+  background: var(--c-surface);
+  border: var(--box-border);
+  border: var(--bw-hairline) solid var(--c-border-subtle);
+  border-radius: var(--r-lg);
+}
+
+/*
+ * The drawing surface. It is generous on purpose: signing happens on a phone
+ * held in one hand at a doorstep.
+ */
+.canvas {
+  inline-size: 100%;
+  block-size: auto;
+  aspect-ratio: 64 / 22;
+  touch-action: none;
+  color: var(--c-text);
+  background: var(--c-surface);
+  border: var(--bw-thick) dashed var(--c-border-strong);
+  border-radius: var(--r-md);
+  cursor: crosshair;
+}
+
+.state {
+  display: block;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-2);
+  margin-block-start: var(--s-1);
+}

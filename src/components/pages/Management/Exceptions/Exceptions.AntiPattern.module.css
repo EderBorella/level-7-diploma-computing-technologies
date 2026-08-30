@@ -1,0 +1,63 @@
+/*
+ * A deliberately bad stylesheet. See TodaysRun.AntiPattern.module.css for the
+ * arrangement: excluded from the no-px rule, and required by the contrast
+ * script to keep breaking it.
+ *
+ * Do not copy anything from this file.
+ */
+
+.page {
+  /* Fixed again, and smaller than the browser default. */
+  font-size: 12px;
+  font-family: Arial, sans-serif;
+  color: #767676;
+  background: #ffffff;
+  padding: 8px;
+}
+
+.title {
+  font-size: 14px;
+  font-weight: normal;
+  color: #909090;
+  margin: 0 0 8px;
+}
+
+/*
+ * The whole queue as one justified paragraph. Nothing can be scanned, nothing
+ * can be sorted, and finding a single exception means reading all of them.
+ */
+.wall {
+  font-size: 12px;
+  line-height: 1.15;
+  text-align: justify;
+  color: #767676;
+  margin: 0 0 10px;
+}
+
+/*
+ * Status by colour alone. To a reader with a colour vision deficiency, and
+ * to anyone printing this, open and settled are the same word in the same
+ * place, distinguished by nothing.
+ */
+.open {
+  color: #cc0000;
+}
+
+.settled {
+  color: #00a000;
+}
+
+/* A table with no header row and no caption: the columns mean whatever the
+   reader guesses they mean. */
+.grid {
+  border-collapse: collapse;
+  inline-size: 100%;
+  font-size: 12px;
+}
+
+.grid td {
+  border: 1px solid #e4e4e4;
+  padding: 1px 3px;
+  color: #767676;
+  white-space: nowrap;
+}

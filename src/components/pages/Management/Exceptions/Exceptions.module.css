@@ -1,0 +1,22 @@
+.page {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-5);
+  border: var(--box-border);
+}
+
+.intro {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-2);
+  max-inline-size: 60ch;
+  border: var(--box-border);
+}
+
+/* ExceptionList draws its own card, so this only reserves the column. */
+.listCard {
+  display: flex;
+  flex-direction: column;
+  min-inline-size: 0;
+  border: var(--box-border);
+}

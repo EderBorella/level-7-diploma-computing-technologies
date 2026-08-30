@@ -1,0 +1,22 @@
+/*
+ * Drivers use the handheld screens one-handed, often in poor light and in a
+ * hurry, so anything tappable gets at least 48px in both directions.
+ */
+.touchTarget {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-block-size: var(--touch-min);
+  min-inline-size: var(--touch-min);
+  border: var(--box-border);
+}
+
+.comfortable {
+  min-block-size: var(--touch-comfortable);
+  min-inline-size: var(--touch-comfortable);
+}
+
+.block {
+  display: flex;
+  inline-size: 100%;
+}

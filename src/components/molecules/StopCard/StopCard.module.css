@@ -1,0 +1,120 @@
+.stop {
+  background: var(--c-surface);
+  border: var(--box-border);
+  border: var(--bw-thick) solid var(--c-border-strong);
+  border-radius: var(--r-lg);
+  list-style: none;
+}
+
+/*
+ * The whole card is the tap target: well past the 48px minimum in both
+ * directions, because it is pressed at the kerbside, one-handed.
+ */
+.stop .target {
+  display: flex;
+  inline-size: 100%;
+  min-block-size: var(--touch-comfortable);
+  padding: var(--s-3) var(--s-4);
+  color: var(--c-text);
+  text-decoration: none;
+  border-radius: var(--r-lg);
+}
+
+.stop .target:hover {
+  background: var(--c-surface-alt);
+}
+
+.stop .target > span {
+  display: flex;
+  align-items: center;
+  gap: var(--s-3);
+  inline-size: 100%;
+  /*
+   * The badge drops beneath the address rather than competing with it for
+   * room. At a 200% font size on a handset the number, the address and the
+   * status cannot share one line, and something has to give: wrapping keeps
+   * all three readable where holding the line pushed the badge off-screen.
+   */
+  flex-wrap: wrap;
+}
+
+.sequence {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 auto;
+  inline-size: var(--touch-min);
+  block-size: var(--touch-min);
+  font-size: var(--fs-xl);
+  font-weight: var(--fw-bold);
+  color: var(--c-on-brand);
+  background: var(--c-brand);
+  border-radius: var(--r-pill);
+}
+
+.body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-2);
+  flex: 1 1 auto;
+  /*
+   * A flex item will not shrink below its content unless told to. Without
+   * this the address holds the row open at its longest word, and at a 200%
+   * font size on a 390px handset that pushes the status badge clean off the
+   * screen: the exact combination a driver with large text is using.
+   */
+  min-inline-size: 0;
+}
+
+.headline,
+.facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-1) var(--s-3);
+}
+
+.headline {
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+/*
+ * Centred, not baseline-aligned.
+ *
+ * The first fact carries a clock icon and is therefore itself a flex
+ * container, and a flex container hands its parent the baseline of its own
+ * first item, the icon, whose baseline is its bottom edge. Against plain text
+ * siblings that put "Delivered, due 08:44" visibly out of line with the
+ * reference beside it. Centring aligns the icon with the text it belongs to
+ * and keeps every line level, including after the row wraps on a narrow
+ * screen.
+ */
+.facts {
+  align-items: center;
+}
+
+.address {
+  font-size: var(--fs-lg);
+}
+
+.fact {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s-1);
+}
+
+.state {
+  flex: 0 0 auto;
+}
+
+/* A finished stop is dimmed and badged, never removed from the round. */
+.done {
+  border-color: var(--c-border-subtle);
+  background: var(--c-surface-alt);
+}
+
+.done .sequence {
+  color: var(--c-text);
+  background: var(--c-surface);
+  border: var(--bw-thick) solid var(--c-border-strong);
+}

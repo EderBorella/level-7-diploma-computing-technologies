@@ -1,0 +1,24 @@
+.empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--s-3);
+  padding: var(--s-7) var(--s-4);
+  text-align: center;
+  background: var(--c-surface);
+  border: var(--box-border);
+  border: var(--bw-hairline) dashed var(--c-border);
+  border-radius: var(--r-lg);
+}
+
+.icon {
+  color: var(--c-text-muted);
+}
+
+.description {
+  max-inline-size: 34rem;
+}
+
+.action {
+  margin-block-start: var(--s-1);
+}

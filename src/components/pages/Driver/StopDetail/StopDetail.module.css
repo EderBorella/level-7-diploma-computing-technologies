@@ -1,0 +1,95 @@
+/* Drawn at 390px first: one column, generous vertical rhythm, nothing to the side. */
+.stop {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-5);
+}
+
+.address {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-1);
+  padding: var(--s-4);
+  background: var(--c-surface);
+  border: var(--bw-thick) solid var(--c-border-strong);
+  border-radius: var(--r-lg);
+}
+
+/* The door number is the thing being checked against the building. */
+.addressLine {
+  margin: 0;
+}
+
+.addressRest {
+  margin: 0;
+}
+
+.status {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--s-2) var(--s-3);
+}
+
+.facts {
+  display: grid;
+  gap: var(--s-3);
+  margin: 0;
+  padding: var(--s-4);
+  background: var(--c-surface);
+  border: var(--bw-hairline) solid var(--c-border-subtle);
+  border-radius: var(--r-lg);
+}
+
+.parcels {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-3);
+}
+
+.parcelList {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-2);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.parcel {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-1);
+  padding: var(--s-3);
+  background: var(--c-surface);
+  border: var(--bw-hairline) solid var(--c-border-subtle);
+  border-radius: var(--r-md);
+}
+
+.leg {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-2);
+  padding-block-start: var(--s-3);
+  border-block-start: var(--bw-hairline) solid var(--c-border-subtle);
+}
+
+/*
+ * Moving the parcel along. A step forward is a decision about this parcel, so
+ * it sits with the parcel rather than in the bar of things done at a door.
+ */
+.progress {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-2);
+}
+
+.progressActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-2);
+}
+
+.progressActions > * {
+  flex: 1 1 min(100%, 9rem);
+}

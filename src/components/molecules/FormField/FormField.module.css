@@ -1,0 +1,56 @@
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-1);
+  margin: 0;
+  padding: 0;
+  border: var(--box-border);
+}
+
+.label,
+.legend {
+  padding: 0;
+  font-family: var(--ff-base);
+  font-size: var(--fs-sm);
+  line-height: var(--lh-normal);
+  font-weight: var(--fw-medium);
+  color: var(--c-text);
+}
+
+.required {
+  color: var(--c-fail-fg);
+}
+
+.hint {
+  font-family: var(--ff-base);
+  font-size: var(--fs-sm);
+  line-height: var(--lh-normal);
+  color: var(--c-text-muted);
+}
+
+.error {
+  display: flex;
+  align-items: center;
+  gap: var(--s-1);
+  font-family: var(--ff-base);
+  font-size: var(--fs-sm);
+  line-height: var(--lh-normal);
+  font-weight: var(--fw-medium);
+  color: var(--c-fail-fg);
+}
+
+/*
+ * Baseline styling for a bare control wrapped by FormField, a date field, a
+ * numeric stepper, anything the atom layer does not already cover.
+ */
+.control {
+  min-block-size: var(--touch-min);
+  padding: var(--s-2) var(--s-3);
+  font-family: var(--ff-base);
+  font-size: var(--fs-base);
+  line-height: var(--lh-normal);
+  color: var(--c-text);
+  background: var(--c-surface);
+  border: var(--bw-hairline) solid var(--c-border-strong);
+  border-radius: var(--r-md);
+}

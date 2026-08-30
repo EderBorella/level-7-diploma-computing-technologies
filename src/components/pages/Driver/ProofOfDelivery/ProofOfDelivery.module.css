@@ -1,0 +1,21 @@
+/* One column at 390px. Each capture step is a banded block so the driver can
+   see at a glance which parts are settled. */
+.pod {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-5);
+}
+
+.summary {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-1);
+  padding: var(--s-4);
+  background: var(--c-surface);
+  border: var(--bw-thick) solid var(--c-border-strong);
+  border-radius: var(--r-lg);
+}
+
+.summary > * {
+  margin: 0;
+}

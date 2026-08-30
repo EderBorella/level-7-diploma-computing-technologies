@@ -1,0 +1,77 @@
+/*
+ * A deliberately bad stylesheet.
+ *
+ * Every rule here is a mistake, kept so the presentation for Task 3a can show
+ * the same information done badly beside the same information done well. It
+ * is excluded from the no-px rule in scripts/check-contrast.ts, and that
+ * script asserts this file still breaks it, a teaching example that quietly
+ * became correct would teach nothing.
+ *
+ * Do not copy anything from this file.
+ */
+
+.page {
+  padding: 4px;
+  /* A fixed type scale. The browser's font setting now does nothing at all,
+     which is the single most common way an interface locks out a reader who
+     needs larger text. */
+  font-size: 11px;
+  font-family: Arial, sans-serif;
+  color: #8a8a8a;
+  background: #ffffff;
+}
+
+/* 2.1:1 against white. Legible to the designer on a good monitor, and not to
+   a driver holding a phone in daylight. */
+.title {
+  font-size: 13px;
+  font-weight: normal;
+  color: #a0a0a0;
+  margin: 0 0 2px;
+}
+
+/* No hierarchy: every row is the same weight, the same size and the same
+   colour, so nothing tells the eye where to go first. */
+.row {
+  font-size: 11px;
+  color: #8a8a8a;
+  padding: 1px 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Status as a bare word in the same grey as everything else, no colour, no
+   shape, no icon. Delivered and failed look identical at a glance. */
+.status {
+  font-size: 11px;
+  color: #8a8a8a;
+}
+
+/*
+ * A 22px tap target against the 48px the rest of the prototype holds to, and
+ * three of them crowded together. In a cab, at arm's length, this is where a
+ * mis-tap becomes a wrongly completed delivery.
+ */
+.action {
+  font-size: 10px;
+  min-height: 22px;
+  padding: 2px 4px;
+  margin-right: 2px;
+  color: #9a9a9a;
+  background: #f4f4f4;
+  border: 1px solid #dcdcdc;
+}
+
+.action:focus {
+  /* Focus removed outright, so the screen cannot be used from a keyboard. */
+  outline: none;
+}
+
+/* An unbroken wall of text, justified, with no paragraphs and no headings. */
+.blurb {
+  font-size: 10px;
+  color: #9a9a9a;
+  text-align: justify;
+  margin: 6px 0 0;
+}

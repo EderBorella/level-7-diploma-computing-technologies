@@ -1,0 +1,68 @@
+.alert {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--s-3);
+  padding: var(--s-3) var(--s-4);
+  border: var(--box-border);
+  border: var(--bw-hairline) solid currentColor;
+  border-radius: var(--r-md);
+}
+
+/*
+ * Each tone pairs a foreground and a ground the contrast gate already checks,
+ * and the descendant rules below pull the heading and the detail onto that
+ * same foreground rather than leaving them on the default body colour.
+ */
+.info {
+  color: var(--c-transit-fg);
+  background: var(--c-transit-bg);
+}
+
+.success {
+  color: var(--c-ok-fg);
+  background: var(--c-ok-bg);
+}
+
+.warning {
+  color: var(--c-warn-fg);
+  background: var(--c-warn-bg);
+}
+
+.danger {
+  color: var(--c-fail-fg);
+  background: var(--c-fail-bg);
+}
+
+.icon {
+  margin-block-start: var(--s-1);
+}
+
+.body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-2);
+  flex: 1 1 auto;
+}
+
+.alert .title {
+  color: inherit;
+}
+
+.alert .detail {
+  color: inherit;
+  font-family: var(--ff-base);
+  font-size: var(--fs-base);
+  line-height: var(--lh-normal);
+}
+
+.action {
+  margin-block-start: var(--s-1);
+}
+
+.dismiss {
+  flex: 0 0 auto;
+}
+
+.alert .dismiss {
+  color: inherit;
+}

@@ -1,0 +1,30 @@
+/* One column at 390px, with the six reasons as the largest thing on screen. */
+.exception {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-5);
+}
+
+.summary {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-1);
+  padding: var(--s-4);
+  background: var(--c-surface);
+  border: var(--bw-thick) solid var(--c-border-strong);
+  border-radius: var(--r-lg);
+}
+
+.summary > * {
+  margin: 0;
+}
+
+.state {
+  padding: var(--s-3) var(--s-4);
+  background: var(--c-surface-alt);
+  border-radius: var(--r-md);
+}
+
+.state > * {
+  margin: 0;
+}

@@ -1,0 +1,52 @@
+/*
+ * A deliberately bad stylesheet. See TodaysRun.AntiPattern.module.css for the
+ * arrangement: excluded from the no-px rule, and required by the contrast
+ * script to keep breaking it.
+ *
+ * Do not copy anything from this file.
+ */
+
+.page {
+  font-size: 11px;
+  font-family: 'Times New Roman', serif;
+  color: #7d7d7d;
+  background: #ffffff;
+  padding: 6px;
+  /* A fixed page width. Below this the customer scrolls sideways to read a
+     sentence, which is the reflow failure the real screens are built to
+     avoid. */
+  inline-size: 720px;
+  max-inline-size: none;
+}
+
+.title {
+  font-size: 12px;
+  font-weight: normal;
+  color: #979797;
+  margin: 0 0 4px;
+}
+
+/* Everything the customer might want to know, in one undifferentiated block
+   of internal wording. No steps, no progress, no next action. */
+.prose {
+  font-size: 11px;
+  line-height: 1.2;
+  text-align: justify;
+  color: #7d7d7d;
+  margin: 0 0 8px;
+}
+
+/* Raw field names and raw values, as the database holds them. */
+.dump {
+  font-size: 11px;
+  color: #8d8d8d;
+  font-family: 'Courier New', monospace;
+  white-space: pre-wrap;
+  margin: 0;
+}
+
+/* A link that looks exactly like the text around it. */
+.link {
+  color: #7d7d7d;
+  text-decoration: none;
+}

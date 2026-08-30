@@ -1,0 +1,52 @@
+.page {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-5);
+  border: var(--box-border);
+}
+
+.intro {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-2);
+  max-inline-size: 60ch;
+  border: var(--box-border);
+}
+
+.charts {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr));
+  gap: var(--s-4);
+  align-items: start;
+  border: var(--box-border);
+}
+
+.chart {
+  min-inline-size: 0;
+}
+
+.summary {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-3);
+  padding: var(--s-4);
+  background: var(--c-surface);
+  border: var(--box-border);
+  border: var(--bw-hairline) solid var(--c-border-subtle);
+  border-radius: var(--r-lg);
+}
+
+.pairs {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
+  gap: var(--s-3);
+  margin: 0;
+}
+
+/* The two breakdown tables sit in one column: they are read one after the
+   other, not compared side by side, and a table this wide needs the room. */
+.breakdowns {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-4);
+}

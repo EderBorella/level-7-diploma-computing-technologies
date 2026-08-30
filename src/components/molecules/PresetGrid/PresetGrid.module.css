@@ -1,0 +1,94 @@
+.wrapper {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-2);
+  border: var(--box-border);
+}
+
+.label {
+  font-family: var(--ff-base);
+  font-size: var(--fs-sm);
+  line-height: var(--lh-normal);
+  font-weight: var(--fw-medium);
+  color: var(--c-text);
+}
+
+.grid {
+  display: grid;
+  gap: var(--s-3);
+}
+
+.cols1 {
+  grid-template-columns: 1fr;
+}
+
+.cols2 {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 9rem), 1fr));
+}
+
+.cols3 {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 7rem), 1fr));
+}
+
+/*
+ * Every option clears the 48px minimum in both directions, with room to spare,
+ * because these are pressed one-handed at the door in poor light.
+ */
+.option {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--s-2);
+  min-block-size: var(--touch-comfortable);
+  min-inline-size: var(--touch-min);
+  padding: var(--s-3) var(--s-2);
+  font-family: var(--ff-base);
+  font-size: var(--fs-base);
+  line-height: var(--lh-tight);
+  font-weight: var(--fw-medium);
+  text-align: center;
+  color: var(--c-text);
+  background: var(--c-surface);
+  border: var(--bw-thick) solid var(--c-border-strong);
+  border-radius: var(--r-lg);
+  cursor: pointer;
+}
+
+.option:hover:not(:disabled) {
+  background: var(--c-surface-alt);
+}
+
+.option:disabled {
+  cursor: not-allowed;
+  opacity: 0.55;
+}
+
+/*
+ * The chosen option is marked by a thicker frame and a filled ground as well
+ * as `aria-pressed`, so the state survives greyscale and wireframe mode.
+ */
+.selected {
+  color: var(--c-on-brand);
+  background: var(--c-brand);
+  border-color: var(--c-brand);
+}
+
+.selected:hover:not(:disabled) {
+  background: var(--c-brand-hover);
+}
+
+.optionLabel {
+  font-size: var(--fs-lg);
+  font-weight: var(--fw-medium);
+}
+
+.optionDescription {
+  font-size: var(--fs-sm);
+  font-weight: var(--fw-regular);
+  color: var(--c-text-muted);
+}
+
+.selected .optionDescription {
+  color: var(--c-on-brand);
+}

@@ -1,0 +1,97 @@
+.page {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-5);
+}
+
+.intro {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-1);
+  max-inline-size: 46rem;
+}
+
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: var(--s-4);
+  padding: var(--s-4);
+  background: var(--c-surface);
+  border: var(--box-border);
+  border: var(--bw-hairline) solid var(--c-border-subtle);
+  border-radius: var(--r-lg);
+}
+
+.picker {
+  flex: 1 1 22rem;
+  min-inline-size: 0;
+}
+
+.download {
+  flex: 0 0 auto;
+}
+
+.sheet {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-3);
+  padding: var(--s-4);
+  background: var(--c-surface);
+  border: var(--box-border);
+  border: var(--bw-hairline) solid var(--c-border-subtle);
+  border-radius: var(--r-lg);
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 20rem), 1fr));
+  gap: var(--s-4);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/*
+ * A label is drawn as the sticker it stands for: a heavier outline than the
+ * panels around it, so a sheet of them reads as something you would peel off
+ * and put on a parcel rather than as another table of rows.
+ */
+.label {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-3);
+  block-size: 100%;
+  padding: var(--s-4);
+  background: var(--c-surface);
+  border: var(--box-border);
+  border: var(--bw-thick) solid var(--c-border-strong);
+  border-radius: var(--r-md);
+}
+
+.labelTop {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s-2);
+  padding-block-end: var(--s-2);
+  border-block-end: var(--bw-hairline) solid var(--c-border-subtle);
+}
+
+.parcelReference {
+  margin: 0;
+  font-family: var(--ff-mono);
+  overflow-wrap: anywhere;
+}
+
+.barcode {
+  inline-size: 100%;
+}
+
+.details {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-2);
+  margin: 0;
+}

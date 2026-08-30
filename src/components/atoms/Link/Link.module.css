@@ -1,0 +1,32 @@
+.link {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s-1);
+  font-family: var(--ff-base);
+  font-size: inherit;
+  line-height: var(--lh-normal);
+  font-weight: var(--fw-medium);
+  color: var(--c-brand);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+  border: var(--box-border);
+  border-radius: var(--r-sm);
+}
+
+.link:hover {
+  color: var(--c-brand-hover);
+}
+
+.quiet {
+  color: var(--c-text);
+  text-decoration: none;
+}
+
+.quiet:hover {
+  text-decoration: underline;
+}
+
+.standalone {
+  min-block-size: var(--touch-min);
+  padding: var(--s-2) var(--s-1);
+}

@@ -1,0 +1,103 @@
+/*
+ * Drawn at 390px first. Everything here is a single column; wider screens get
+ * the same column centred rather than a different layout, because the in-cab
+ * screens are only ever used on a handset.
+ */
+.shell {
+  min-block-size: 100dvh;
+  display: flex;
+  flex-direction: column;
+  background: var(--c-canvas);
+  max-inline-size: 30rem;
+  margin-inline: auto;
+}
+
+.header {
+  position: sticky;
+  inset-block-start: 0;
+  z-index: 20;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s-2) var(--s-3);
+  padding: var(--s-3) var(--s-4);
+  background: var(--c-surface);
+  border-block-end: var(--bw-thick) solid var(--c-border-strong);
+}
+
+/* SC 2.4.11: keep the sticky header from parking over a focused element. */
+.shell {
+  scroll-padding-block-start: var(--s-8);
+}
+
+.run {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-1);
+  min-inline-size: 0;
+}
+
+.runLine {
+  display: flex;
+  align-items: center;
+  gap: var(--s-2);
+  color: var(--c-brand);
+}
+
+.runRef {
+  margin: 0;
+  color: var(--c-brand);
+  font-family: var(--ff-mono);
+}
+
+.motionToggle {
+  flex: none;
+}
+
+.main {
+  flex: 1 1 auto;
+  padding: var(--s-4);
+  /* Clear the fixed action bar plus the handset's own home indicator. */
+  padding-block-end: calc(var(--s-8) + var(--s-7) + env(safe-area-inset-bottom, 0px));
+  min-inline-size: 0;
+}
+
+.main:focus {
+  outline: none;
+}
+
+.actionBar {
+  position: fixed;
+  inset-block-end: 0;
+  inset-inline: 0;
+  z-index: 30;
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-2);
+  padding: var(--s-3) var(--s-4) calc(var(--s-3) + env(safe-area-inset-bottom, 0px));
+  background: var(--c-surface);
+  border-block-start: var(--bw-thick) solid var(--c-border-strong);
+  max-inline-size: 30rem;
+  margin-inline: auto;
+}
+
+/* Two or three actions sit side by side once there is room; each still keeps
+   the 48px minimum in both directions because every button is size="touch". */
+@media (min-width: 22rem) {
+  .actionBar {
+    flex-direction: row;
+    /*
+     * Side by side while they fit, stacked when they do not. The breakpoint
+     * above is in media-query rem, which always means 16px and so cannot know
+     * the driver has set a 200% font; at that size three labels cannot share
+     * 390px, and without wrapping they crush to a few characters each.
+     */
+    flex-wrap: wrap;
+  }
+
+  .actionBar > * {
+    flex: 1 1 min(100%, 7rem);
+    min-inline-size: min(100%, 7rem);
+  }
+}

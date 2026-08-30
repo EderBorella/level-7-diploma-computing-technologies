@@ -1,0 +1,56 @@
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-4);
+  padding: var(--s-5);
+  background: var(--c-surface);
+  border: var(--box-border);
+  border: var(--bw-hairline) solid var(--c-border-subtle);
+  border-radius: var(--r-lg);
+}
+
+.account {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-3) var(--s-6);
+  margin: 0;
+  padding: var(--s-4);
+  background: var(--c-surface-alt);
+  border: var(--box-border);
+  border: var(--bw-hairline) solid var(--c-border-subtle);
+  border-radius: var(--r-md);
+}
+
+/*
+ * Fields side by side, with their controls on the same line.
+ *
+ * A hint under one field and not its neighbour pushed that neighbour's input
+ * down by the height of a line, and the row read as broken. Every field in a
+ * pair now carries a hint, which is the real fix, the guidance is worth
+ * having and the labels, hints and inputs all line up. `end` is the guard
+ * behind it: if a field is ever added without one, the inputs stay level
+ * instead of the row falling apart again.
+ */
+.pair {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: var(--s-4);
+}
+
+.pair > * {
+  flex: 1 1 16rem;
+  min-inline-size: 0;
+}
+
+.handling {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-3);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-3);
+}

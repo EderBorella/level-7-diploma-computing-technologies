@@ -1,0 +1,93 @@
+.chart {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-3);
+  margin: 0;
+  padding: var(--s-4);
+  background: var(--c-surface);
+  border: var(--box-border);
+  border: var(--bw-hairline) solid var(--c-border-subtle);
+  border-radius: var(--r-lg);
+}
+
+.caption {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-1);
+}
+
+.canvas {
+  display: block;
+  inline-size: 100%;
+  block-size: auto;
+}
+
+.grid {
+  stroke: var(--c-border-subtle);
+  stroke-width: var(--bw-hairline);
+}
+
+.axis {
+  stroke: var(--c-border-strong);
+  stroke-width: var(--bw-hairline);
+}
+
+.tick,
+.category {
+  fill: var(--c-text-muted);
+  font-family: var(--ff-base);
+  font-size: var(--fs-xs);
+}
+
+.line {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: var(--bw-thick);
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.marker {
+  fill: currentColor;
+  stroke: none;
+}
+
+/*
+ * Each line carries its own dash pattern and marker shape as well as its own
+ * colour, so the series stay tellable apart in greyscale and in wireframe
+ * mode, where every colour token collapses to the same grey.
+ */
+.seriesA {
+  color: var(--c-brand);
+}
+
+.seriesB {
+  color: var(--c-transit-fg);
+  stroke-dasharray: 7 4;
+}
+
+.seriesC {
+  color: var(--c-warn-fg);
+  stroke-dasharray: 2 4;
+}
+
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-2) var(--s-5);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.legendItem {
+  display: flex;
+  align-items: center;
+  gap: var(--s-2);
+}
+
+.swatch {
+  inline-size: var(--s-6);
+  block-size: var(--s-4);
+  flex: none;
+}

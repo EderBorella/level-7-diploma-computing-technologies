@@ -1,0 +1,74 @@
+.page {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-5);
+}
+
+.intro {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--s-3);
+}
+
+.heading {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-1);
+  flex: 1 1 24rem;
+  min-inline-size: 0;
+}
+
+/* The scoping note is the visible half of role-based access, so it sits with
+   the heading rather than being tucked away below the table. */
+.scope {
+  max-inline-size: 46rem;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--s-4);
+}
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr));
+  gap: var(--s-3);
+}
+
+/* Handed to the table as its toolbar; the rule beneath is the table's own. */
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: var(--s-4);
+}
+
+.search {
+  flex: 1 1 20rem;
+  min-inline-size: 0;
+}
+
+.statusFilter {
+  flex: 1 1 12rem;
+  min-inline-size: 0;
+}
+
+.destination {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-1);
+}
+
+.reference {
+  font-family: var(--ff-mono);
+  white-space: nowrap;
+}
+
+.date,
+.rowAction {
+  white-space: nowrap;
+}

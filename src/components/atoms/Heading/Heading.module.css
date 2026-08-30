@@ -1,0 +1,13 @@
+.heading {
+  margin: 0;
+  font-family: var(--ff-base);
+  line-height: var(--lh-tight);
+  font-weight: var(--fw-bold);
+  color: var(--c-text);
+  border: var(--box-border);
+}
+
+.sizeLg { font-size: var(--fs-lg); }
+.sizeXl { font-size: var(--fs-xl); }
+.sizeXxl { font-size: var(--fs-2xl); }
+.sizeXxxl { font-size: var(--fs-3xl); }

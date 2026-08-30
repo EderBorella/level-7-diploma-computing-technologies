@@ -1,0 +1,48 @@
+/*
+ * The doubled class keeps these rules above the Link atom's own styling,
+ * whatever order the two stylesheets end up in.
+ */
+.navItem.navItem {
+  display: flex;
+  align-items: center;
+  gap: var(--s-3);
+  inline-size: 100%;
+  min-block-size: var(--touch-min);
+  padding: var(--s-2) var(--s-3);
+  color: var(--c-text);
+  text-decoration: none;
+  border: var(--box-border);
+  border-inline-start: var(--bw-thick) solid transparent;
+  border-radius: var(--r-md);
+}
+
+.navItem.navItem:hover {
+  background: var(--c-surface-alt);
+  text-decoration: underline;
+}
+
+.navItem > span {
+  display: flex;
+  flex: 1 1 auto;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s-2);
+}
+
+/*
+ * The current page is marked by a heavy leading edge and a filled ground as
+ * well as by `aria-current`, so it does not rely on colour alone.
+ */
+.active.active {
+  background: var(--c-surface-alt);
+  border-inline-start-color: var(--c-brand);
+  font-weight: var(--fw-bold);
+}
+
+.label {
+  flex: 1 1 auto;
+}
+
+.count {
+  flex: 0 0 auto;
+}

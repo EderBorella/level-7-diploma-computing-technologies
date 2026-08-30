@@ -1,0 +1,22 @@
+.pair {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-1);
+  padding-block: var(--s-2);
+  border: var(--box-border);
+}
+
+.inline {
+  flex-direction: row;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--s-4);
+}
+
+.term {
+  flex: 0 0 auto;
+}
+
+.value {
+  margin: 0;
+}

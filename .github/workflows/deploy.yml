@@ -1,0 +1,63 @@
+# Builds the prototype and publishes it to GitHub Pages.
+#
+# Two things about Pages shape this file. It serves the site from
+# /<repository>/ rather than from the root, so the build is given that prefix
+# in VITE_BASE. And it has no server to rewrite unknown paths, so a reload of
+# /admin would return the 404 page: copying index.html to 404.html hands those
+# requests back to the single-page application, which then reads the address
+# and renders the right screen.
+#
+# Before the first run, set Settings -> Pages -> Source to "GitHub Actions".
+
+name: Deploy to GitHub Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+# One deployment at a time. A run already in flight is left to finish.
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+
+      - run: npm ci
+
+      - name: Build
+        env:
+          VITE_BASE: /${{ github.event.repository.name }}/
+        run: npm run build
+
+      - name: Serve unknown paths from the application
+        run: cp dist/index.html dist/404.html
+
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

@@ -1,0 +1,117 @@
+/*
+ * The card. Everything to do with this table lives inside one box, the
+ * controls that narrow it, the table itself, and the row count, so a page
+ * never has to build a second card around it to hold them together.
+ */
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-3);
+  padding: var(--s-4);
+  background: var(--c-surface);
+  border: var(--box-border);
+  border: var(--bw-hairline) solid var(--c-border-subtle);
+  border-radius: var(--r-lg);
+}
+
+/*
+ * The controls sit above the rows, separated by a rule rather than by another
+ * border, and outside the scroll container below, a wide table must never
+ * drag its own filters sideways.
+ */
+.toolbar {
+  padding-block-end: var(--s-3);
+  border-block-end: var(--bw-hairline) solid var(--c-border-subtle);
+}
+
+/*
+ * A wide table scrolls inside this box rather than dragging the page sideways
+ * with it. `position: relative` is what makes that hold: without it the
+ * absolutely positioned screen-reader-only text inside the table resolves
+ * against a further ancestor, escapes the clip, and widens the document
+ * itself, the table looked contained while the page quietly scrolled.
+ */
+.wrapper {
+  position: relative;
+  overflow-x: auto;
+}
+
+.table {
+  inline-size: 100%;
+  border-collapse: collapse;
+  border: var(--box-border);
+}
+
+.caption {
+  text-align: start;
+  padding-block-end: var(--s-3);
+  font-size: var(--fs-lg);
+  font-weight: var(--fw-bold);
+  color: var(--c-text);
+}
+
+.table th,
+.table td {
+  padding: var(--s-3);
+  text-align: start;
+  vertical-align: top;
+  border-block-end: var(--bw-hairline) solid var(--c-border-subtle);
+}
+
+.table thead th {
+  font-size: var(--fs-sm);
+  color: var(--c-text-muted);
+  border-block-end: var(--bw-thick) solid var(--c-border-strong);
+  white-space: nowrap;
+}
+
+.table tbody th {
+  font-weight: var(--fw-medium);
+}
+
+.end {
+  text-align: end;
+}
+
+/*
+ * Scoped to the header cell so it beats the Button atom's own rules without
+ * relying on which stylesheet the bundler happens to emit first.
+ */
+.table thead th .sortButton {
+  inline-size: 100%;
+  justify-content: flex-start;
+  gap: var(--s-1);
+  padding: var(--s-1) var(--s-2);
+  font-size: var(--fs-sm);
+  color: var(--c-text-muted);
+  border-radius: var(--r-sm);
+}
+
+/* One chevron, turned to show which way the column is sorted. */
+.table thead th .sortIcon {
+  opacity: 0.55;
+  transform: rotate(90deg);
+}
+
+.table thead th .ascending {
+  opacity: 1;
+  transform: rotate(-90deg);
+}
+
+.table thead th .descending {
+  opacity: 1;
+  transform: rotate(90deg);
+}
+
+.emptyCell {
+  padding: var(--s-5);
+}
+
+.count {
+  align-self: flex-end;
+}
+
+.plainHeader {
+  display: inline-block;
+  padding-block: var(--s-1);
+}

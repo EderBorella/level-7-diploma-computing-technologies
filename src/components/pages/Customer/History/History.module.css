@@ -1,0 +1,86 @@
+.page {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-5);
+}
+
+.intro {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--s-3);
+}
+
+.heading {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-1);
+  flex: 1 1 20rem;
+  min-inline-size: 0;
+}
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr));
+  gap: var(--s-3);
+}
+
+.panel {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-3);
+  padding: var(--s-4);
+  background: var(--c-surface);
+  border: var(--box-border);
+  border: var(--bw-hairline) solid var(--c-border-subtle);
+  border-radius: var(--r-lg);
+}
+
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-2);
+}
+
+/* Four outcomes, chosen by tapping rather than through a dropdown, there are
+   few enough of them that hiding them behind a menu would only add a click. */
+.filter {
+  display: inline-flex;
+  align-items: center;
+  min-block-size: var(--touch-min);
+  padding: var(--s-2) var(--s-3);
+  font: inherit;
+  font-size: var(--fs-sm);
+  color: var(--c-text);
+  background: var(--c-surface-alt);
+  border: var(--box-border);
+  border: var(--bw-hairline) solid var(--c-border);
+  border-radius: var(--r-pill);
+  cursor: pointer;
+}
+
+.filter:hover {
+  border-color: var(--c-border-strong);
+}
+
+.filter:focus-visible {
+  outline: var(--bw-thick) solid var(--c-focus);
+  outline-offset: var(--s-1);
+}
+
+.filterOn {
+  color: var(--c-on-brand);
+  background: var(--c-brand);
+  border-color: var(--c-brand);
+  font-weight: var(--fw-medium);
+}
+
+.filterOn:hover {
+  background: var(--c-brand-hover);
+  border-color: var(--c-brand-hover);
+}
+
+.nowrap {
+  white-space: nowrap;
+}

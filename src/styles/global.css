@@ -1,0 +1,57 @@
+@import './tokens.css';
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html {
+  /* No font-size override here: the user's browser setting must win. */
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--c-canvas);
+  color: var(--c-text);
+  font-family: var(--ff-base);
+  font-size: var(--fs-base);
+  line-height: var(--lh-normal);
+}
+
+h1, h2, h3, h4 { line-height: var(--lh-tight); margin: 0 0 var(--s-3); }
+p { margin: 0 0 var(--s-3); }
+
+:focus-visible {
+  outline: var(--bw-thick) solid var(--c-focus);
+  outline-offset: var(--bw-thick);
+  border-radius: var(--r-sm);
+}
+
+img, svg { max-width: 100%; }
+
+/*
+ * The skip link is swept by the same 48px target minimum as every other
+ * control. It is reached by keyboard rather than by thumb, but it is a
+ * control on a 390px handset all the same, and carving it out of the rule is
+ * how a rule stops being a rule.
+ */
+.skip-link {
+  position: absolute;
+  left: var(--s-2);
+  top: calc(-1 * var(--s-8));
+  z-index: 100;
+  display: inline-flex;
+  align-items: center;
+  min-block-size: var(--touch-min);
+  padding: var(--s-2) var(--s-4);
+  background: var(--c-surface);
+  color: var(--c-brand);
+  border: var(--bw-thick) solid var(--c-focus);
+  border-radius: var(--r-md);
+}
+.skip-link:focus { top: var(--s-2); }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

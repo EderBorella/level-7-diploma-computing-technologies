@@ -1,0 +1,31 @@
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-4);
+  padding: var(--s-5);
+  background: var(--c-surface);
+  border: var(--box-border);
+  border: var(--bw-hairline) solid var(--c-border-subtle);
+  border-radius: var(--r-lg);
+}
+
+.roles {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-2);
+}
+
+.password {
+  max-inline-size: 22rem;
+}
+
+.note {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--s-2);
+  padding: var(--s-3);
+  background: var(--c-warn-bg);
+  border: var(--box-border);
+  border: var(--bw-hairline) solid var(--c-warn-fg);
+  border-radius: var(--r-md);
+}

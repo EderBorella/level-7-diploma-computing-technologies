@@ -1,0 +1,49 @@
+.tabs {
+  display: flex;
+  flex-direction: column;
+  border: var(--box-border);
+}
+
+.tablist {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-1);
+  border-block-end: var(--bw-hairline) solid var(--c-border-subtle);
+}
+
+.tab {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s-2);
+  min-block-size: var(--touch-min);
+  padding: var(--s-2) var(--s-4);
+  font-family: var(--ff-base);
+  font-size: var(--fs-base);
+  line-height: var(--lh-tight);
+  font-weight: var(--fw-medium);
+  color: var(--c-text-muted);
+  background: transparent;
+  border: var(--bw-hairline) solid transparent;
+  border-block-end: var(--bw-thick) solid transparent;
+  border-radius: var(--r-md) var(--r-md) var(--r-none) var(--r-none);
+  cursor: pointer;
+}
+
+.tab:hover {
+  color: var(--c-text);
+  background: var(--c-surface-alt);
+}
+
+/*
+ * The open tab is underscored heavily and set in the full text colour, so the
+ * choice reads without depending on the tint.
+ */
+.selected {
+  color: var(--c-text);
+  font-weight: var(--fw-bold);
+  border-block-end-color: var(--c-brand);
+}
+
+.panel {
+  padding: var(--s-4) var(--s-0);
+}

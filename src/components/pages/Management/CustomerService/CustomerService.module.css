@@ -1,0 +1,71 @@
+.page {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-5);
+  border: var(--box-border);
+}
+
+.intro {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-2);
+  max-inline-size: 60ch;
+  border: var(--box-border);
+}
+
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-4);
+  padding: var(--s-4);
+  background: var(--c-surface);
+  border: var(--box-border);
+  border: var(--bw-hairline) solid var(--c-border-subtle);
+  border-radius: var(--r-lg);
+}
+
+/*
+ * The minimum is capped at the space actually available.
+ *
+ * A bare `min-inline-size: 20rem` is a floor in rem, so at a 200% browser font
+ * size it becomes a hard 640px the control will not go below, while the
+ * viewport stays exactly as wide as it was. The page then scrolls sideways,
+ * which is the WCAG 2.2 1.4.4 failure the whole relative type scale exists to
+ * avoid. `min()` keeps the comfortable width when there is room and yields
+ * when there is not.
+ */
+.controls > * {
+  min-inline-size: min(100%, 20rem);
+  max-inline-size: 32rem;
+}
+
+/*
+ * The donut is a fixed-ish size; the table is not, so it takes the room that
+ * is left. Below the breakpoint they stack, which keeps the table's columns
+ * from being pushed into a horizontal scroll.
+ */
+.split {
+  display: grid;
+  grid-template-columns: minmax(0, 24rem) minmax(0, 2fr);
+  gap: var(--s-4);
+  align-items: start;
+  border: var(--box-border);
+}
+
+@media (max-width: 75rem) {
+  .split {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.donut {
+  min-inline-size: 0;
+}
+
+.tableCard {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-2);
+  min-inline-size: 0;
+  border: var(--box-border);
+}

@@ -1,0 +1,32 @@
+.icon {
+  display: inline-block;
+  flex: 0 0 auto;
+  vertical-align: -0.15em;
+  color: inherit;
+  border: var(--box-border);
+}
+
+.sm {
+  inline-size: var(--s-4);
+  block-size: var(--s-4);
+}
+
+.md {
+  inline-size: var(--s-5);
+  block-size: var(--s-5);
+}
+
+.lg {
+  inline-size: var(--s-6);
+  block-size: var(--s-6);
+}
+
+/*
+ * Wireframe mode suppresses imagery, so the glyph is replaced by a plain
+ * bordered square that occupies exactly the same footprint.
+ */
+.placeholder {
+  border: var(--bw-hairline) solid var(--c-border);
+  border-radius: var(--r-sm);
+  background: var(--c-surface-alt);
+}

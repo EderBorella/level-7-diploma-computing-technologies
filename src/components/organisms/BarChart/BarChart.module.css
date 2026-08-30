@@ -1,0 +1,53 @@
+.chart {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-3);
+  margin: 0;
+  padding: var(--s-4);
+  background: var(--c-surface);
+  border: var(--box-border);
+  border: var(--bw-hairline) solid var(--c-border-subtle);
+  border-radius: var(--r-lg);
+}
+
+.caption {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-1);
+}
+
+.canvas {
+  display: block;
+  inline-size: 100%;
+  block-size: auto;
+}
+
+.grid {
+  stroke: var(--c-border-subtle);
+  stroke-width: var(--bw-hairline);
+}
+
+.axis {
+  stroke: var(--c-border-strong);
+  stroke-width: var(--bw-hairline);
+}
+
+.bar {
+  fill: var(--c-brand);
+  stroke: var(--c-border-strong);
+  stroke-width: var(--bw-hairline);
+}
+
+.tick,
+.category {
+  fill: var(--c-text-muted);
+  font-family: var(--ff-base);
+  font-size: var(--fs-xs);
+}
+
+.value {
+  fill: var(--c-text);
+  font-family: var(--ff-base);
+  font-size: var(--fs-xs);
+  font-weight: var(--fw-medium);
+}
